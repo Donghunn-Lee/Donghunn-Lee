@@ -1,6 +1,6 @@
 <div align="center">
   <h1>이동훈 | Donghun Lee</h1>
-  <p>Frontend Developer</p>
+  <p>Frontend Developer · React · TypeScript · Next.js</p>
   <p><strong>요청이 실패해도 멈추지 않는 화면과,<br/>프레임 단위 상호작용의 state/ref 경계를 설계합니다.</strong></p>
 
   <a href="https://github.com/Donghunn-Lee"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white"/></a>&nbsp;<a href="https://donghunn-lee-blog.vercel.app"><img src="https://img.shields.io/badge/Blog-20C997?style=flat-square&logo=rss&logoColor=white"/></a>&nbsp;<a href="mailto:dh82680@gmail.com"><img src="https://img.shields.io/badge/Gmail-EA4335?style=flat-square&logo=gmail&logoColor=white"/></a>
@@ -21,9 +21,9 @@
 | | |
 |---|---|
 | **Frontend** | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"/> <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black"/> <img src="https://img.shields.io/badge/Next.js_(App_Router)-000000?style=flat-square&logo=next.js&logoColor=white"/> <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white"/> <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white"/> |
-| **Styling** | <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white"/> <img src="https://img.shields.io/badge/shadcn%2Fui-000000?style=flat-square&logo=shadcnui&logoColor=white"/> <img src="https://img.shields.io/badge/framer--motion-0055FF?style=flat-square&logo=framer&logoColor=white"/> |
+| **Styling** | <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white"/> <img src="https://img.shields.io/badge/shadcn%2Fui-000000?style=flat-square&logo=shadcnui&logoColor=white"/> <img src="https://img.shields.io/badge/Motion_(framer--motion)-0055FF?style=flat-square&logo=framer&logoColor=white"/> |
 | **Data · State** | <img src="https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white"/> <img src="https://img.shields.io/badge/Zustand-443E38?style=flat-square&logo=react&logoColor=white"/> <img src="https://img.shields.io/badge/Zod-3E67B1?style=flat-square&logo=zod&logoColor=white"/> |
-| **Backend · Infra** | <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white"/> <img src="https://img.shields.io/badge/Neon_PostgreSQL-00E599?style=flat-square&logo=postgresql&logoColor=white"/> <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white"/> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white"/> |
+| **Deploy · CI** | <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white"/> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white"/> |
 | **Quality** | <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white"/> <img src="https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white"/> <img src="https://img.shields.io/badge/Prettier-F7B93E?style=flat-square&logo=prettier&logoColor=black"/> |
 
 ---
@@ -40,7 +40,7 @@
 섹션 단위 Suspense로 loading · empty · error · 부분 실패를 구분 — 시세 API 응답을 3초 늦춘 조건에서 헤더 표시 약 3.4초 → 0.3초 · 차트 hover 리렌더 0.
 국내 시세는 재배포가 허용되지 않아 가격 계열만 결정론적 생성기로 대체했습니다(재무 · 공시는 DART 실데이터). Live 상단 '데모 설정'의 장애 시뮬레이션으로 가격 API 지연 · 실패 시의 화면을 직접 볼 수 있습니다. 설계 결정은 [README 「한눈에 보기」](https://github.com/Donghunn-Lee/slate-kr#한눈에-보기)에.
 
-`Next.js 16 App Router` `TypeScript` `Tailwind CSS v4` `TanStack Query v5` `Zustand` `Zod` `Neon PostgreSQL` `Vitest`
+`Next.js 16 App Router` `TypeScript` `Tailwind CSS v4` `shadcn/ui` `TanStack Query v5` `Zustand` `Zod` `Vitest`
 
 <br/>
 
@@ -53,7 +53,7 @@
 Pointer Lock으로 마우스 델타를 받아 캔버스 rAF 루프 하나로 그리는 구조에서, 프레임마다 바뀌는 값을 어디까지 React 밖(ref · 클래스)에 두고 무엇만 state에 남길지가 과제였습니다.
 매 프레임 바뀌는 값은 ref · 클래스에, React state는 UI 값만 — 직접 플레이한 5판(144Hz · 418초)에서 놓친 프레임 0.012% · 마우스를 빠르게 돌릴 때 화면이 순간이동하던 현상은 왕복당 6.5회 → 0(자동 입력 12왕복). 설계 결정은 [README 「한눈에 보기」](https://github.com/Donghunn-Lee/aimtest#한눈에-보기)에.
 
-`React 19` `TypeScript` `Vite 8` `Tailwind CSS` `framer-motion` `Express 5 (Vercel Function)` `Neon PostgreSQL` `Vitest`
+`React 19` `TypeScript` `Vite 8` `Tailwind CSS` `framer-motion` `Vitest`
 
 <br/>
 
@@ -63,8 +63,8 @@ Codeit Sprint 프론트엔드 부트캠프에서 진행한 팀 프로젝트입�
 
 | | 담당 | 구성 · 기간 | 링크 |
 |---|---|---|---|
-| **Coworkers** — 업무 진행 상황을 시각화하는 협업 서비스 | 인증 · 접근 제어(Next.js middleware) · 서버/UI 상태 책임 분리(React Query / Zustand persist) · 공통 타입 체계 | FE 5인 · 팀장 · 2025.01 ~ 02 | [Live](https://coworkers-11-4-7.vercel.app) · [GitHub](https://github.com/Team-7-Coworkers/coworkers) |
-| **Taskify** — Drag & Drop 기반 협업 대시보드 | 칸반 대시보드(dnd-kit) — DragOver 로컬 갱신 · DragEnd 동기화 · 실패 시 롤백 | FE 5인 · 팀장 · 2024.12 | [Live](https://taskify-11-3-8.netlify.app) · [GitHub](https://github.com/Codeit-Sprint-Part-3-Team-8/Taskify) |
+| **Coworkers** — 업무 진행 상황을 시각화하는 협업 서비스 | 인증 · 접근 제어(Next.js middleware) · 서버/UI 상태 책임 분리(React Query / Zustand persist) · 공통 타입 체계 | FE 5인 · 팀장 · 2025.01 ~ 02 | [Live](https://coworkers-11-4-7.vercel.app)<br>[GitHub](https://github.com/Team-7-Coworkers/coworkers) |
+| **Taskify** — Drag & Drop 기반 협업 대시보드 | 칸반 대시보드(dnd-kit) — DragOver 로컬 갱신 · DragEnd 동기화 · 실패 시 롤백 | FE 5인 · 팀장 · 2024.12 | [Live](https://taskify-11-3-8.netlify.app)<br>[GitHub](https://github.com/Codeit-Sprint-Part-3-Team-8/Taskify) |
 
 ---
 
@@ -82,5 +82,5 @@ Codeit Sprint 프론트엔드 부트캠프에서 진행한 팀 프로젝트입�
 
 ## Contact
 
-- 📧 dh82680@gmail.com
-- 📝 [donghunn-lee-blog.vercel.app](https://donghunn-lee-blog.vercel.app)
+📧 dh82680@gmail.com<br>
+📝 [donghunn-lee-blog.vercel.app](https://donghunn-lee-blog.vercel.app)
