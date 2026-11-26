@@ -11,7 +11,8 @@
 ## About
 
 - 외부 데이터에 의존하는 조회형 서비스(SlateKR)와 프레임 단위 상호작용 프로젝트(AimTest)를 각각 1인 개발로 마쳤습니다.
-- 방향과 범위, 설계안의 채택 여부, 결과 확인은 직접 맡습니다. 설계안은 Claude와 논의해 정하고, 조사와 코드 생성은 Claude Code에 위임합니다([SlateKR 개발 방식](https://github.com/Donghunn-Lee/slate-kr#개발-방식)). 작업은 세션 단위로 문서화해, 어떤 변경이든 당시의 판단 과정을 추적할 수 있도록 해왔습니다.
+- 사용자가 화면에서 겪는 불편을 찾아 수치로 확인하며 고쳐 왔습니다. SlateKR에서는 외부 응답이 3초 늦어도 종목 화면 헤더가 0.3초 만에 뜨게 했고, AimTest에서는 마우스를 빠르게 돌릴 때 화면이 순간이동하던 현상을 없앴습니다. 각 결정의 배경은 [개발 일지](https://donghunn-lee-blog.vercel.app)(225편)에 남겼습니다.
+- 방향과 범위, 설계안의 채택 여부, 결과 확인은 직접 맡습니다. 설계안은 Claude와 논의해 정하고, 조사와 코드 생성은 Claude Code에 위임합니다([SlateKR 개발 방식](https://github.com/Donghunn-Lee/slate-kr#개발-방식)).
 
 ---
 
@@ -37,7 +38,7 @@
 
 국내 상장 종목과 국내 · 해외 지수 12개를 다루는 조회 서비스. 종목 상세 한 페이지가 DB · DART · 시세 API 세 곳에서 데이터를 받아, 한 곳이 늦거나 실패해도 화면을 유지하는 것이 과제였습니다.
 섹션 단위 Suspense로 loading · empty · error · 부분 실패를 구분 — 시세 API 응답을 3초 늦춘 조건에서 헤더 표시 약 3.4초 → 0.3초 · 차트 hover 리렌더 0.
-국내 시세는 재배포가 허용되지 않아 가격 계열만 결정론적 생성기로 대체했습니다(재무 · 공시는 DART 실데이터). Live 상단 배너의 장애 시뮬레이션으로 가격 API 지연 · 실패 시의 화면을 직접 볼 수 있습니다. 설계 결정은 [README 「한눈에 보기」](https://github.com/Donghunn-Lee/slate-kr#한눈에-보기)에.
+국내 시세는 재배포가 허용되지 않아 가격 계열만 결정론적 생성기로 대체했습니다(재무 · 공시는 DART 실데이터). Live 상단 '데모 설정'의 장애 시뮬레이션으로 가격 API 지연 · 실패 시의 화면을 직접 볼 수 있습니다. 설계 결정은 [README 「한눈에 보기」](https://github.com/Donghunn-Lee/slate-kr#한눈에-보기)에.
 
 `Next.js 16 App Router` `TypeScript` `Tailwind CSS v4` `TanStack Query v5` `Zustand` `Zod` `Neon PostgreSQL` `Vitest`
 
@@ -50,7 +51,7 @@
 <img width="800" alt="AimTest 인게임" src="https://github.com/user-attachments/assets/50a0ffac-d22a-40ac-9fa1-bb16ae795f9d" />
 
 Pointer Lock으로 마우스 델타를 받아 캔버스 rAF 루프 하나로 그리는 구조에서, 프레임마다 바뀌는 값을 어디까지 React 밖(ref · 클래스)에 두고 무엇만 state에 남길지가 과제였습니다.
-매 프레임 바뀌는 값은 ref · 클래스에, React state는 UI 값만 — 프레임마다 `setState`하는 곳 0 · 참조 고정으로 렌더 670 → 49회. 설계 결정은 [README 「한눈에 보기」](https://github.com/Donghunn-Lee/aimtest#한눈에-보기)에.
+매 프레임 바뀌는 값은 ref · 클래스에, React state는 UI 값만 — 직접 플레이한 5판(144Hz · 418초)에서 놓친 프레임 0.012% · 마우스를 빠르게 돌릴 때 화면이 순간이동하던 현상은 왕복당 6.5회 → 0(자동 입력 12왕복). 설계 결정은 [README 「한눈에 보기」](https://github.com/Donghunn-Lee/aimtest#한눈에-보기)에.
 
 `React 19` `TypeScript` `Vite 8` `Tailwind CSS` `framer-motion` `Express 5 (Vercel Function)` `Neon PostgreSQL` `Vitest`
 
@@ -71,10 +72,10 @@ Codeit Sprint 프론트엔드 부트캠프에서 진행한 팀 프로젝트입�
 
 프로젝트별 개발 일지를 [블로그](https://donghunn-lee-blog.vercel.app)에 기록합니다 — [SlateKR 시리즈](https://donghunn-lee-blog.vercel.app/blog/slatekr/) · [AimTest 시리즈](https://donghunn-lee-blog.vercel.app/blog/aimtest/).
 
-- [[SlateKR #188] 시세 데이터 약관 전수 조사와 라이브 중단](https://donghunn-lee-blog.vercel.app/blog/slatekr/188/)
+- [[SlateKR #197] 종목 헤더의 글꼴 교체 CLS와 줄 구조 고정](https://donghunn-lee-blog.vercel.app/blog/slatekr/197/)
+- [[SlateKR #196] 모바일 성능 재진단과 첫 방문 안내 카드의 LCP](https://donghunn-lee-blog.vercel.app/blog/slatekr/196/)
 - [[SlateKR #174] 선언만 있던 revalidate와 한 달 멈춰 있던 차트 당일 봉](https://donghunn-lee-blog.vercel.app/blog/slatekr/174/)
-- [[SlateKR #178] 모바일 홈 자동 스크롤과 글꼴 로딩에 따른 레이아웃 변동](https://donghunn-lee-blog.vercel.app/blog/slatekr/178/)
-- [[SlateKR #075] intraday 실패 캐시 결함 해결](https://donghunn-lee-blog.vercel.app/blog/slatekr/075/)
+- [[SlateKR #188] 시세 데이터 약관 전수 조사와 라이브 중단](https://donghunn-lee-blog.vercel.app/blog/slatekr/188/)
 - [[AimTest #24] 마우스 점프와 결과 창에서 살아나던 루프](https://donghunn-lee-blog.vercel.app/blog/aimtest/24/)
 
 ---
