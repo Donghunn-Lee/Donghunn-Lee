@@ -11,7 +11,7 @@
 ## About
 
 - 외부 데이터에 의존하는 조회형 서비스(SlateKR)와 프레임 단위 상호작용 프로젝트(AimTest)를 각각 1인 개발로 마쳤습니다.
-- 사용자가 화면에서 겪는 불편을 찾아 수치로 확인하며 고쳐 왔습니다. SlateKR에서는 외부 응답이 3초 늦어도 종목 화면 헤더가 0.3초 만에 뜨게 했고, AimTest에서는 마우스를 빠르게 돌릴 때 화면이 순간이동하던 현상을 없앴습니다. 각 결정의 배경은 [개발 일지](https://donghunn-lee-blog.vercel.app)(225편)에 남겼습니다.
+- 사용자가 화면에서 겪는 불편을 찾아 수치로 확인하며 고쳐 왔습니다. SlateKR에서는 외부 응답이 늦어도 종목 헤더 제목이 먼저 뜨게 했고(응답을 3초 늦춘 측정에서 0.3초), AimTest에서는 마우스를 빠르게 돌릴 때 화면이 순간이동하던 현상을 없앴습니다. 각 결정의 배경은 [개발 일지](https://donghunn-lee-blog.vercel.app)(225편)에 남겼습니다.
 - 방향과 범위, 설계안의 채택 여부, 결과 확인은 직접 맡습니다. 설계안은 Claude와 논의해 정하고, 조사와 코드 생성은 Claude Code에 위임합니다([SlateKR 개발 방식](https://github.com/Donghunn-Lee/slate-kr#개발-방식)).
 
 ---
@@ -37,7 +37,7 @@
 <img width="800" alt="SlateKR 홈" src="https://github.com/Donghunn-Lee/slate-kr/raw/main/docs/images/hero.png" />
 
 국내 상장 종목과 국내 · 해외 지수 12개를 다루는 조회 서비스. 종목 상세 한 페이지가 DB · DART · 시세 API 세 곳에서 데이터를 받아, 한 곳이 늦거나 실패해도 화면을 유지하는 것이 과제였습니다.
-섹션 단위 Suspense로 loading · empty · error · 부분 실패를 구분 — 시세 API 응답을 3초 늦춘 조건에서 헤더 표시 약 3.4초 → 0.3초 · 차트 hover 리렌더 0.
+섹션 단위 Suspense로 loading · empty · error · 부분 실패를 구분 — 시세 API 응답을 3초 늦춘 로컬 측정(실시세 시기)에서 헤더 제목 표시 약 3.4초 → 0.3초 · 차트 hover 리렌더 0.
 국내 시세는 재배포가 허용되지 않아 가격 계열만 결정론적 생성기로 대체했습니다(재무 · 공시는 DART 실데이터). Live 상단 '데모 설정'의 장애 시뮬레이션으로 가격 API 지연 · 실패 시의 화면을 직접 볼 수 있습니다. 설계 결정은 [README 「한눈에 보기」](https://github.com/Donghunn-Lee/slate-kr#한눈에-보기)에.
 
 `Next.js 16 App Router` `TypeScript` `Tailwind CSS v4` `shadcn/ui` `TanStack Query v5` `Zustand` `Zod` `Vitest`
@@ -51,7 +51,7 @@
 <img width="800" alt="AimTest 인게임" src="https://github.com/user-attachments/assets/50a0ffac-d22a-40ac-9fa1-bb16ae795f9d" />
 
 Pointer Lock으로 마우스 델타를 받아 캔버스 rAF 루프 하나로 그리는 구조에서, 프레임마다 바뀌는 값을 어디까지 React 밖(ref · 클래스)에 두고 무엇만 state에 남길지가 과제였습니다.
-매 프레임 바뀌는 값은 ref · 클래스에, React state는 UI 값만 — 직접 플레이한 5판(144Hz · 418초)에서 놓친 프레임 0.012% · 마우스를 빠르게 돌릴 때 화면이 순간이동하던 현상은 왕복당 6.5회 → 0(자동 입력 12왕복). 설계 결정은 [README 「한눈에 보기」](https://github.com/Donghunn-Lee/aimtest#한눈에-보기)에.
+매 프레임 바뀌는 값은 ref · 클래스에, React state는 UI 값만 — 직접 플레이한 5판(144Hz · 418초)에서 놓친 프레임 0.012% · 마우스를 빠르게 돌릴 때 화면이 순간이동하던 현상은 왕복당 6.5회 → 0(자동 입력 12왕복). 설계 결정은 [README 「한눈에 보기」](https://github.com/Donghunn-Lee/aimtest#한눈에-보기)에. AimTest는 2025년에 AI가 작성한 코드를 검토하고 고쳐 가며 만들었고, 2026년 10월 재정비는 Claude Code로 진행했습니다.
 
 `React 19` `TypeScript` `Vite 8` `Tailwind CSS` `framer-motion` `Vitest`
 
@@ -63,7 +63,7 @@ Codeit Sprint 프론트엔드 부트캠프에서 진행한 팀 프로젝트입�
 
 | | 담당 | 구성 · 기간 | 링크 |
 |---|---|---|---|
-| **Coworkers** — 업무 진행 상황을 시각화하는 협업 서비스 | 인증 · 접근 제어(Next.js middleware) · 서버/UI 상태 책임 분리(React Query / Zustand persist) · 공통 타입 체계 | FE 5인 · 팀장 · 2025.01 ~ 02 | [Live](https://coworkers-11-4-7.vercel.app)<br>[GitHub](https://github.com/Team-7-Coworkers/coworkers) |
+| **Coworkers** — 업무 진행 상황을 시각화하는 협업 서비스 | 인증 · 접근 제어(Next.js middleware) · 서버/UI 상태 책임 분리(TanStack Query / Zustand persist) · 공통 타입 체계 | FE 5인 · 팀장 · 2025.01 ~ 02 | [Live](https://coworkers-11-4-7.vercel.app)<br>[GitHub](https://github.com/Team-7-Coworkers/coworkers) |
 | **Taskify** — Drag & Drop 기반 협업 대시보드 | 칸반 대시보드(dnd-kit) — DragOver 로컬 갱신 · DragEnd 동기화 · 실패 시 롤백 | FE 5인 · 팀장 · 2024.12 | [Live](https://taskify-11-3-8.netlify.app)<br>[GitHub](https://github.com/Codeit-Sprint-Part-3-Team-8/Taskify) |
 
 ---
